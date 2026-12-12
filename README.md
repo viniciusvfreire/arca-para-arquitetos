@@ -16,7 +16,7 @@ Pré-requisitos: Node.js, npm e Docker.
 
 1. Suba o banco:
    ```bash
-   docker run --name arca-postgres -e POSTGRES_USER=arca -e POSTGRES_PASSWORD=arca -e POSTGRES_DB=arca -p 5432:5432 -d postgres:17
+   docker compose up -d
    ```
 2. Copie o arquivo de variáveis de ambiente e preencha:
    ```bash
