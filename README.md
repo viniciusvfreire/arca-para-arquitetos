@@ -31,7 +31,7 @@ Pré-requisitos: Node.js, npm e Docker.
 
 ## Roadmap
 
-- [ ] Setup do projeto
+- [x] Setup do projeto
 - [ ] Modelagem dos dados e painel
 - [ ] Catálogo público
 - [ ] Busca, filtros e contato via WhatsApp
