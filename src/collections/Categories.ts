@@ -1,9 +1,8 @@
 import type { CollectionConfig } from 'payload'
-import { slugField } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
-import { slugify } from '../utilities/slugify'
+import { slugFromName } from '../fields/slugFromName'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -27,7 +26,7 @@ export const Categories: CollectionConfig = {
       label: 'Nome',
       required: true,
     },
-    slugField({ useAsSlug: 'name', slugify }),
+    slugFromName(),
     {
       name: 'photo',
       type: 'upload',
