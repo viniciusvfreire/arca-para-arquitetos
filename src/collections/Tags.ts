@@ -1,7 +1,14 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, FieldHook } from 'payload'
 
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
+
+// Deixa o nome num formato padrão antes de salvar, para o unique pegar duplicatas
+// que parecem iguais ("Giratória", "giratória " e "mesa  lateral" com dois espaços).
+const normalizeName: FieldHook = ({ value }) =>
+  typeof value === 'string'
+    ? value.normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase()
+    : value
 
 export const Tags: CollectionConfig = {
   slug: 'tags',
@@ -26,9 +33,7 @@ export const Tags: CollectionConfig = {
       required: true,
       unique: true,
       hooks: {
-        beforeValidate: [
-          ({ value }) => (typeof value === 'string' ? value.trim().toLowerCase() : value),
-        ],
+        beforeValidate: [normalizeName],
       },
     },
   ],
